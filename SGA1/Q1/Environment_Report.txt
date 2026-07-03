@@ -1,0 +1,60 @@
+1. User Identity
+command: id
+
+output: uid=1000(dipeshsthbrand) gid=1000(dipeshsthbrand) groups=1000(dipeshsthbrand),4(adm),27(sudo),996(docker)
+
+Observation: The id command displays the user ID, group ID, and all groups associated with the current user. It helps verify user permissions and access rights on the Linux system.
+
+2. Active Shell
+command: echo $SHELL
+
+output: /bin/bash
+
+Observation: This command prints the default login shell currently assigned to the user. In this example, Bash is the active shell, which is commonly used in Linux environments.
+
+3. Current Directory
+command: pwd
+
+output: /home/dipeshsthbrand
+
+Observation: The pwd command displays the absolute path of the current working directory. It helps identify the present location in the Linux filesystem.
+
+4. Directory Listing
+command: ls -la
+
+output:
+total 60
+drwxr-x--- 10 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:35 .
+drwxr-xr-x  4 root           root           4096 Jul  3 12:26 ..
+-rw-------  1 dipeshsthbrand dipeshsthbrand  244 Jul  3 16:49 .bash_history
+-rw-r--r--  1 dipeshsthbrand dipeshsthbrand  220 Mar 31  2024 .bash_logout
+-rw-r--r--  1 dipeshsthbrand dipeshsthbrand 3809 Jun 27 07:11 .bashrc
+drwxr-xr-x  4 dipeshsthbrand dipeshsthbrand 4096 Jul  3 12:27 .cache
+drwxrwxr-x  3 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:35 CLI-Graded-Assignment
+drwx------  4 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:33 .codeoss
+drwxr-xr-x  3 dipeshsthbrand dipeshsthbrand 4096 Jun 27 08:14 .config
+drwxrwxr-x  2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 12:27 .docker
+drwxrwxr-x  6 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:33 .gemini
+drwxrwxr-x  3 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:33 .npm
+-rw-r--r--  1 dipeshsthbrand dipeshsthbrand  807 Mar 31  2024 .profile
+-rwxr-xr-x  1 dipeshsthbrand dipeshsthbrand  913 Jul  3 16:43 README-cloudshell.txt
+-rw-r--r--  1 dipeshsthbrand dipeshsthbrand    0 Jul  3 12:26 .sudo_as_admin_successful
+drwxr-xr-x  2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 12:27 .vscode
+
+Observation: The ls -la command lists all files and directories, including hidden files, along with detailed information such as permissions, owner, size, and modification date.
+
+5. Network Verification
+command: ping -c 4 google.com
+
+output:
+PING google.com (142.250.4.101) 56(84) bytes of data.
+64 bytes from sm-in-f101.1e100.net (142.250.4.101): icmp_seq=1 ttl=114 time=0.954 ms
+64 bytes from sm-in-f101.1e100.net (142.250.4.101): icmp_seq=2 ttl=114 time=0.673 ms
+64 bytes from sm-in-f101.1e100.net (142.250.4.101): icmp_seq=3 ttl=114 time=0.692 ms
+64 bytes from sm-in-f101.1e100.net (142.250.4.101): icmp_seq=4 ttl=114 time=0.813 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3078ms
+rtt min/avg/max/mdev = 0.673/0.783/0.954/0.112 ms
+
+Observation: The ping command checks network connectivity by sending packets to a remote server. Receiving replies confirms that the internet connection is functioning properly.

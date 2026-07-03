@@ -1,0 +1,85 @@
+1. command: 
+echo "This is the original file." > original.txt
+cat original.txt
+
+output: This is the original file.
+
+Observation: The echo command writes text into a new file named original.txt. This file will be used to create both a hard link and a symbolic link.
+
+
+2. command: ln original.txt hardlink.txt
+
+Observation: The ln command creates a hard link named hardlink.txt. Both filenames point to the same file data and share the same inode number.
+
+
+3. command: ln -s original.txt symlink.txt
+
+Observation: The ln -s command creates a symbolic (soft) link. The symbolic link stores the path to the original file rather than sharing its inode.
+
+
+4. command: ls -li
+
+output:
+total 20
+131443 drwxrwxr-x 3 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:35 CLI-Graded-Assignment
+131464 -rw-rw-r-- 2 dipeshsthbrand dipeshsthbrand   27 Jul  3 17:17 hardlink.txt
+131464 -rw-rw-r-- 2 dipeshsthbrand dipeshsthbrand   27 Jul  3 17:17 original.txt
+131459 drwxr-x--- 5 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace
+131080 -rwxr-xr-x 1 dipeshsthbrand dipeshsthbrand  913 Jul  3 17:17 README-cloudshell.txt
+131465 lrwxrwxrwx 1 dipeshsthbrand dipeshsthbrand   12 Jul  3 17:19 symlink.txt -> original.txt
+
+Observation: The original file and the hard link have the same inode number, showing they refer to the same file. The symbolic link has a different inode because it is a separate file containing a pathname.
+
+5. command: stat original.txt hardlink.txt symlink.txt
+
+output:
+ File: original.txt
+  Size: 27              Blocks: 8          IO Block: 4096   regular file
+Device: 8,17    Inode: 131464      Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/dipeshsthbrand)   Gid: ( 1000/dipeshsthbrand)
+Access: 2026-07-03 17:17:19.910809357 +0000
+Modify: 2026-07-03 17:17:19.910809357 +0000
+Change: 2026-07-03 17:18:43.396489386 +0000
+ Birth: 2026-07-03 17:17:19.910809357 +0000
+  File: hardlink.txt
+  Size: 27              Blocks: 8          IO Block: 4096   regular file
+Device: 8,17    Inode: 131464      Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/dipeshsthbrand)   Gid: ( 1000/dipeshsthbrand)
+Access: 2026-07-03 17:17:19.910809357 +0000
+Modify: 2026-07-03 17:17:19.910809357 +0000
+Change: 2026-07-03 17:18:43.396489386 +0000
+ Birth: 2026-07-03 17:17:19.910809357 +0000
+  File: symlink.txt -> original.txt
+  Size: 12              Blocks: 0          IO Block: 4096   symbolic link
+Device: 8,17    Inode: 131465      Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/dipeshsthbrand)   Gid: ( 1000/dipeshsthbrand)
+Access: 2026-07-03 17:19:09.988935683 +0000
+Modify: 2026-07-03 17:19:09.988935683 +0000
+Change: 2026-07-03 17:19:09.988935683 +0000
+ Birth: 2026-07-03 17:19:09.988935683 +0000
+
+Observation: The stat command displays detailed metadata such as inode number, permissions, file size, ownership, and timestamps. It confirms that the hard link shares metadata with the original file, while the symbolic link has its own metadata.
+
+6. command: rm original.txt
+
+Observation: The rm command removes the original filename. The file data still exists because the hard link references it, but the symbolic link becomes broken since its target no longer exists.
+
+7. command: ls -li
+
+output:
+total 16
+131443 drwxrwxr-x 3 dipeshsthbrand dipeshsthbrand 4096 Jul  3 16:35 CLI-Graded-Assignment
+131464 -rw-rw-r-- 1 dipeshsthbrand dipeshsthbrand   27 Jul  3 17:17 hardlink.txt
+131459 drwxr-x--- 5 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace
+131080 -rwxr-xr-x 1 dipeshsthbrand dipeshsthbrand  913 Jul  3 17:17 README-cloudshell.txt
+131465 lrwxrwxrwx 1 dipeshsthbrand dipeshsthbrand   12 Jul  3 17:19 symlink.txt -> original.txt
+
+8. command: cat hardlink.txt
+
+output: This is the original file.
+
+9. command: cat symlink.txt
+
+output: cat: symlink.txt: No such file or directory
+
+Observation: The hard link continues to work because it still points to the file's inode. The symbolic link fails because it only stores the path to the deleted original file.

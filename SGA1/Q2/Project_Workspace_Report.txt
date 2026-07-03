@@ -1,0 +1,57 @@
+1. command: umask
+
+output: 0002
+
+Observation: The umask command displays the default permission mask for newly created files and directories. A value of 0002 means new files are not writable by group and others, helping improve security.
+
+2. command: mkdir -p ProjectWorkspace/{Documents,Reports,Backup}
+
+Observation: The mkdir -p command creates the main project directory along with three subdirectories in one command. The -p option ensures parent directories are created if they do not already exist.
+
+
+3. command: ls -R ProjectWorkspace
+
+output: 
+ProjectWorkspace:
+Backup  Documents  Reports
+
+ProjectWorkspace/Backup:
+
+ProjectWorkspace/Documents:
+
+ProjectWorkspace/Reports:
+
+
+Observation: This command displays the directory hierarchy, confirming that the workspace and all required subdirectories were created successfully.
+
+
+4. command: ls -ld ProjectWorkspace ProjectWorkspace/*
+
+output:
+drwxrwxr-x 5 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace
+drwxrwxr-x 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Backup
+drwxrwxr-x 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Documents
+drwxrwxr-x 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Reports
+
+
+5. command: chmod 750 ProjectWorkspace
+
+Observation: The chmod command changes directory permissions to 750. This allows the owner full access, the group read and execute access, and denies all access to others, making the workspace more secure.
+
+
+6. command: ls -ld ProjectWorkspace ProjectWorkspace/*
+
+output:
+drwxr-x--- 5 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace
+drwxr-x--- 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Backup
+drwxr-x--- 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Documents
+drwxr-x--- 2 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace/Reports
+
+Observation: The updated permissions confirm that the changes were applied successfully. Only authorized users can access the project workspace.
+
+7. command: ls -ld ProjectWorkspace
+
+output:
+drwxr-x--- 5 dipeshsthbrand dipeshsthbrand 4096 Jul  3 17:07 ProjectWorkspace
+
+Observation: This command displays the owner and group associated with the project workspace. Ownership determines who has administrative control over the directory.

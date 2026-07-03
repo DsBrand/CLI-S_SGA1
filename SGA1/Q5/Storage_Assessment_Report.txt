@@ -1,0 +1,68 @@
+1. command: lsblk
+
+output:
+NAME    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda       8:0    0  100G  0 disk 
+├─sda1    8:1    0 95.8G  0 part /run/google/devshell
+│                                /var/lib/docker
+│                                /etc/ssh/keys
+│                                /var/config/tmux
+│                                /etc/resolv.conf
+│                                /etc/hostname
+│                                /etc/hosts
+│                                /root
+├─sda2    8:2    0   16M  0 part 
+├─sda3    8:3    0    2G  0 part 
+├─sda4    8:4    0   16M  0 part 
+├─sda5    8:5    0    2G  0 part 
+├─sda6    8:6    0  512B  0 part 
+├─sda7    8:7    0  512B  0 part 
+├─sda8    8:8    0   16M  0 part 
+├─sda9    8:9    0  512B  0 part 
+├─sda10   8:10   0  512B  0 part 
+├─sda11   8:11   0    8M  0 part 
+└─sda12   8:12   0   32M  0 part 
+sdb       8:16   0    5G  0 disk 
+└─sdb1    8:17   0    5G  0 part /home
+
+Observatio: The lsblk command lists all available block storage devices and their partitions. It displays disk sizes, partition layouts, and mount points. This information helps identify the storage devices available on the system.
+
+2. command: df -h
+
+output:
+Filesystem                         Size  Used Avail Use% Mounted on
+overlay                             95G   45G   50G  48% /
+tmpfs                               64M     0   64M   0% /dev
+/dev/sda1                           95G   45G   50G  48% /root
+/dev/disk/by-id/google-home-part1  4.8G   24M  4.5G   1% /home
+shm                                 64M     0   64M   0% /dev/shm
+
+Observation: The df -h command shows mounted file systems along with their total size, used space, available space, and percentage utilization. The -h option displays sizes in a human-readable format.
+
+3. command: df -i
+
+output:
+Filesystem                         Inodes  IUsed   IFree IUse% Mounted on
+overlay                           6258720 876517 5382203   15% /
+tmpfs                             1017261    169 1017092    1% /dev
+/dev/sda1                         6258720 876517 5382203   15% /root
+/dev/disk/by-id/google-home-part1  327680    409  327271    1% /home
+shm                               1017261      1 1017260    1% /dev/shm
+
+Observation: The df -i command displays inode usage for each mounted file system. Inodes store metadata about files, and monitoring inode utilization is important because a filesystem can run out of inodes even if disk space is still available.
+
+4. command: mount | head
+
+output:
+overlay on / type overlay (rw,relatime,lowerdir=180/fs:179/fs:178/fs:177/fs:176/fs:175/fs:174/fs:173/fs:172/fs:171/fs:170/fs:169/fs:168/fs:167/fs:166/fs:165/fs:164/fs:163/fs:162/fs:161/fs:158/fs:157/fs:156/fs:155/fs:150/fs:149/fs:143/fs:142/fs:141/fs:140/fs:139/fs:138/fs:137/fs:136/fs:129/fs:128/fs:127/fs:126/fs:125/fs:124/fs:120/fs:119/fs:118/fs:106/fs:105/fs:104/fs:101/fs:99/fs:98/fs:97/fs:96/fs:95/fs:94/fs:93/fs:90/fs:89/fs:88/fs:84/fs:83/fs:82/fs:81/fs:79/fs:77/fs:76/fs:75/fs:71/fs:69/fs:67/fs:65/fs:63/fs:61/fs:7/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.gcfs/snapshotter/snapshots/221/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.gcfs/snapshotter/snapshots/221/work)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+cgroup on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime)
+/dev/sda1 on /root type ext4 (rw,relatime,commit=30)
+/dev/disk/by-id/google-home-part1 on /home type ext4 (rw,noatime,journal_checksum,errors=remount-ro,data=ordered)
+/dev/sda1 on /etc/hosts type ext4 (rw,relatime,commit=30)
+
+Observation: The mount command lists all currently mounted file systems and their mount options. It helps verify which storage devices are actively available to the operating system.

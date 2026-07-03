@@ -1,0 +1,49 @@
+1. command: ls -l /proc/$$/fd
+
+output:
+total 0
+lrwx------ 1 dipeshsthbrand dipeshsthbrand 64 Jul  3 17:28 0 -> /dev/pts/7
+lrwx------ 1 dipeshsthbrand dipeshsthbrand 64 Jul  3 17:28 1 -> /dev/pts/7
+lrwx------ 1 dipeshsthbrand dipeshsthbrand 64 Jul  3 17:28 2 -> /dev/pts/7
+lrwx------ 1 dipeshsthbrand dipeshsthbrand 64 Jul  3 17:28 255 -> /dev/pts/7
+
+Observation: The /proc/$$/fd directory displays the file descriptors used by the current shell. Descriptor 0 represents standard input (stdin), 1 represents standard output (stdout), and 2 represents standard error (stderr). These descriptors are automatically managed by the Linux kernel.
+
+2. command: echo "Linux I/O Investigation" > output.txt
+cat output.txt
+
+output:
+Linux I/O Investigation
+
+Observation: The > operator redirects standard output to a file instead of displaying it on the terminal. If the file already exists, its contents are overwritten. This mechanism is commonly used to save program output.
+
+3. command: ls nonexistentfile 2> error.txt
+cat error.txt
+
+output:
+ls: cannot access 'nonexistentfile': No such file or directory
+
+Observation: The 2> operator redirects standard error messages into a separate file. This allows normal output and error messages to be handled independently, making debugging easier.
+
+4. command: ulimit -a
+
+output:
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) unlimited
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 31541
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) unlimited
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+Observation: The ulimit -a command displays resource limits for the current shell, including the maximum number of open files, stack size, and CPU limits. These limits help prevent a single process from exhausting system resources.
